@@ -1,0 +1,14 @@
+{
+  "name": "stock-dashboard",
+  "version": "1.0.0",
+  "description": "미국 주식 정보 대시보드",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0"
+  }
+}

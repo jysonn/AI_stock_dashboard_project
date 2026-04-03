@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Stock Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">📈 US Stock Dashboard</span>
+        <span class="subtitle">미국 주식 실시간 현황</span>
+      </div>
+      <div class="header-right">
+        <span class="last-updated" id="lastUpdated">--</span>
+        <button class="refresh-btn" id="refreshBtn" onclick="loadAll()">↻ 새로고침</button>
+      </div>
+    </header>
+
+    <!-- 주요 지수 -->
+    <section class="indices-section">
+      <h2 class="section-title">주요 지수</h2>
+      <div class="indices-grid" id="indicesGrid">
+        <div class="index-card skeleton"></div>
+        <div class="index-card skeleton"></div>
+        <div class="index-card skeleton"></div>
+      </div>
+    </section>
+
+    <!-- 검색 & 필터 -->
+    <section class="controls-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="종목명 또는 티커 검색 (예: AAPL, Tesla)" oninput="filterStocks()" />
+      </div>
+      <div class="sort-controls">
+        <span class="sort-label">정렬:</span>
+        <button class="sort-btn active" data-sort="default" onclick="sortStocks('default', this)">기본</button>
+        <button class="sort-btn" data-sort="change" onclick="sortStocks('change', this)">등락률</button>
+        <button class="sort-btn" data-sort="price" onclick="sortStocks('price', this)">주가</button>
+        <button class="sort-btn" data-sort="market_cap" onclick="sortStocks('market_cap', this)">시총</button>
+      </div>
+    </section>
+
+    <!-- 주식 카드 그리드 -->
+    <section class="stocks-section">
+      <h2 class="section-title">인기 종목 <span class="badge" id="stockCount">--</span></h2>
+      <div class="stocks-grid" id="stocksGrid">
+        <!-- 스켈레톤 로딩 -->
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+        <div class="stock-card skeleton"></div>
+      </div>
+    </section>
+
+    <!-- 상세 모달 -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modalContent"></div>
+        <canvas id="chartCanvas" width="600" height="200"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
