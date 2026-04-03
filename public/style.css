@@ -101,12 +101,14 @@ body {
   transition: border-color 0.2s, transform 0.2s;
   cursor: default;
 }
-.index-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.index-card.clickable { cursor: pointer; }
+.index-card.clickable:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow); }
 
 .index-name { font-size: 0.85rem; color: var(--text2); margin-bottom: 8px; }
 .index-symbol { font-size: 0.75rem; color: var(--text2); opacity: 0.6; }
 .index-price { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
 .index-change { font-size: 0.95rem; font-weight: 600; }
+.index-hint { font-size: 0.72rem; color: var(--text2); margin-top: 10px; opacity: 0.5; }
 
 /* ===== Controls ===== */
 .controls-section {
@@ -278,6 +280,18 @@ body {
 }
 .modal-close:hover { color: var(--text); background: var(--red); border-color: var(--red); }
 
+.modal-tag {
+  display: inline-block;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
 .modal-symbol { font-size: 2rem; font-weight: 700; margin-bottom: 4px; }
 .modal-name { font-size: 1rem; color: var(--text2); margin-bottom: 20px; }
 .modal-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
@@ -320,6 +334,37 @@ body {
   font-size: 1rem;
 }
 .error-msg span { display: block; font-size: 2rem; margin-bottom: 12px; }
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.page-info {
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin-right: 4px;
+}
+.page-btns { display: flex; align-items: center; gap: 4px; }
+.page-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-btn:hover:not(:disabled) { color: var(--text); border-color: var(--blue); }
+.page-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+.page-btn:disabled { opacity: 0.3; cursor: default; }
+.page-ellipsis { color: var(--text2); padding: 0 4px; font-size: 0.9rem; }
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
