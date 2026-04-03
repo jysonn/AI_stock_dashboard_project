@@ -40,29 +40,42 @@ async function loadAll() {
   btn.classList.add('loading');
   btn.textContent = '↻ 로딩중...';
 
-  const allSymbols = [...INDEX_SYMBOLS, ...STOCK_SYMBOLS].join(',');
+  // 지수와 종목을 병렬 요청 (서로 영향 없음)
+  const [indicesResult, stocksResult] = await Promise.allSettled([
+    fetchQuotes(INDEX_SYMBOLS.join(',')),
+    fetchQuotes(STOCK_SYMBOLS.join(','))
+  ]);
 
-  try {
-    const res = await fetch(`/api/quotes?symbols=${allSymbols}`);
-    if (!res.ok) throw new Error('API 오류');
-    const data = await res.json();
-    const quotes = data?.quoteResponse?.result || [];
-
-    if (quotes.length === 0) throw new Error('데이터 없음');
-
-    allIndices = quotes.filter(q => q.symbol.startsWith('^'));
-    allStocks  = quotes.filter(q => !q.symbol.startsWith('^'));
-
+  if (indicesResult.status === 'fulfilled') {
+    allIndices = indicesResult.value;
     renderIndices(allIndices);
-    renderStocks(allStocks);
-    updateTimestamp();
-  } catch (err) {
-    console.error('데이터 로드 실패:', err);
-    showError();
-  } finally {
-    btn.classList.remove('loading');
-    btn.textContent = '↻ 새로고침';
+  } else {
+    console.error('지수 로드 실패:', indicesResult.reason);
+    document.getElementById('indicesGrid').innerHTML =
+      `<div class="error-msg" style="grid-column:1/-1">지수 데이터를 불러오지 못했습니다.</div>`;
   }
+
+  if (stocksResult.status === 'fulfilled') {
+    allStocks = stocksResult.value;
+    renderStocks(allStocks);
+  } else {
+    console.error('종목 로드 실패:', stocksResult.reason);
+    document.getElementById('stocksGrid').innerHTML =
+      `<div class="error-msg" style="grid-column:1/-1">종목 데이터를 불러오지 못했습니다.</div>`;
+  }
+
+  updateTimestamp();
+  btn.classList.remove('loading');
+  btn.textContent = '↻ 새로고침';
+}
+
+async function fetchQuotes(symbolsStr) {
+  const res = await fetch(`/api/quotes?symbols=${symbolsStr}`);
+  if (!res.ok) throw new Error('API 오류');
+  const data = await res.json();
+  const result = data?.quoteResponse?.result || [];
+  if (result.length === 0) throw new Error('데이터 없음');
+  return result;
 }
 
 // ===== 지수 렌더링 =====

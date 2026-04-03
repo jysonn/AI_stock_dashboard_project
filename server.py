@@ -7,6 +7,7 @@ import json
 import os
 import urllib.parse
 from pathlib import Path
+from socketserver import ThreadingMixIn
 import yfinance as yf
 
 PORT = int(os.environ.get('PORT', 3000))
@@ -143,8 +144,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+class ThreadedHTTPServer(ThreadingMixIn, http.server.HTTPServer):
+    pass
+
 if __name__ == '__main__':
-    server = http.server.HTTPServer(('', PORT), Handler)
+    server = ThreadedHTTPServer(('', PORT), Handler)
     print(f"\n[Stock Dashboard] Server running at http://localhost:{PORT}")
     print("Press Ctrl+C to stop.\n")
     try:
